@@ -96,9 +96,9 @@ PHP：<?php echo e(PHP_VERSION); ?>
 <div class="empty">暂时没有文章，先从右侧发布一条。</div>
 <?php else: foreach ($posts as $post): ?>
 <div class="post">
-<h3><?php echo e($post->title ?? '未命名'); ?><small><?php echo e(date('Y-m-d H:i', (int)($post->created_at ?? time()))); ?></small></h3>
-<p><?php echo nl2br(e($post->content ?? '')); ?></p>
-<span class="tag"><?php echo e($post->tag ?? '随笔'); ?> · <?php echo e($post->author ?? '匿名'); ?></span>
+<h3><a href="post.php?id=<?php echo e((string)$post->_id); ?>" style="color:#f1f5fb;text-decoration:none"><?php echo e($post->title ?? '未命名'); ?></a><small><?php echo e(date('Y-m-d H:i', (int)($post->created_at ?? time()))); ?></small></h3>
+<p><?php echo nl2br(e(mb_substr((string)($post->content ?? ''), 0, 180, 'UTF-8'))); ?><?php if (mb_strlen((string)($post->content ?? ''), 'UTF-8') > 180) echo '…'; ?></p>
+<span class="tag"><?php echo e($post->tag ?? '随笔'); ?> · <?php echo e($post->author ?? '匿名'); ?></span> <a href="post.php?id=<?php echo e((string)$post->_id); ?>" style="color:#4ade80;font-size:12px;margin-left:8px;text-decoration:none">阅读全文 →</a>
 </div>
 <?php endforeach; endif; ?>
 </div>
