@@ -87,7 +87,7 @@ button{width:100%;border:0;border-radius:9px;background:#16a34a;color:#fff;paddi
 PHP：<?php echo e(PHP_VERSION); ?>
 </div>
 </div>
-<?php if ($message): ?><div class="msg ok"><?php echo e($message); ?></div><?php endif; ?>
+<?php if ($message): ?><div class="msg ok" id="flashMsg"><?php echo e($message); ?></div><?php endif; ?>
 <?php if ($error): ?><div class="msg err"><?php echo e($error); ?></div><?php endif; ?>
 <div class="grid">
 <div class="card">
@@ -113,5 +113,8 @@ PHP：<?php echo e(PHP_VERSION); ?>
 </div>
 </div>
 </div>
+<script>
+setTimeout(function(){var m=document.getElementById('flashMsg');if(m){m.style.transition='opacity .25s';m.style.opacity='0';setTimeout(function(){m.style.display='none';},260);}},2000);
+</script>
 </body>
 </html>
